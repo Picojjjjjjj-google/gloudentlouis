@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>グローデントルイス 洋裁教室 | 千葉県柏市 柏駅西口徒歩7分</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 明朝体（上品さ）とゴシック体（読みやすさ） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (軽量なSVGアイコンライブラリ) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        linen: '#FAF8F5',
+                        sand: '#EFECE6',
+                        taupe: '#D8D1C5',
+                        charcoal: '#33302E',
+                        muted: '#6E6862',
+                        rosewood: '#8C5E58',
+                        rosewoodDark: '#704944',
+                        sage: '#7A8C7D',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF8F5;
+            color: #33302E;
+            font-family: 'Noto Sans JP', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif-title {
+            font-family: 'Noto Serif JP', serif;
+        }
+        /* フェードインアニメーション */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 装飾用のステッチライン */
+        .stitch-border {
+            border: 1px dashed #C7BEB0;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- ナビゲーションバー -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-linen/90 backdrop-blur-md border-b border-taupe/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ロゴ -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <!-- オリジナルSVGロゴ（針と糸・ハサミをモチーフにしたミニマルなエンブレム） -->
+                    <div class="w-10 h-10 rounded-full bg-rosewood/10 flex items-center justify-center border border-rosewood/30 group-hover:bg-rosewood/20 transition-colors">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C5E58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif-title text-lg sm:text-xl font-semibold tracking-wider text-charcoal">Gloudent Louis</span>
+                        <span class="block text-[10px] tracking-[0.2em] text-muted">グローデントルイス 洋裁教室</span>
+                    </div>
+                </a>
+
+                <!-- PCメニュー -->
+                <nav class="hidden md:flex items-center gap-7 text-sm text-charcoal/80">
+                    <a href="#concept" class="hover:text-rosewood transition-colors">コンセプト</a>
+                    <a href="#features" class="hover:text-rosewood transition-colors">教室の特徴</a>
+                    <a href="#equipment" class="hover:text-rosewood transition-colors">充実の設備</a>
+                    <a href="#profile" class="hover:text-rosewood transition-colors">講師紹介</a>
+                    <a href="#access" class="hover:text-rosewood transition-colors">アクセス</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-rosewood text-white rounded-full hover:bg-rosewoodDark transition-all shadow-sm hover:shadow">
+                        見学・体験申込
+                    </a>
+                </nav>
+
+                <!-- モバイルメニューボタン -->
+                <button id="menu-btn" class="md:hidden p-2 text-charcoal hover:text-rosewood focus:outline-none" aria-label="メニューを開く">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイルドロワー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-linen border-b border-taupe shadow-lg">
+            <div class="px-6 py-5 space-y-4 flex flex-col text-sm">
+                <a href="#concept" class="mobile-link py-2 border-b border-taupe/40 text-charcoal">コンセプト</a>
+                <a href="#features" class="mobile-link py-2 border-b border-taupe/40 text-charcoal">教室の特徴</a>
+                <a href="#equipment" class="mobile-link py-2 border-b border-taupe/40 text-charcoal">充実の設備</a>
+                <a href="#profile" class="mobile-link py-2 border-b border-taupe/40 text-charcoal">講師紹介</a>
+                <a href="#access" class="mobile-link py-2 border-b border-taupe/40 text-charcoal">アクセス</a>
+                <a href="#contact" class="mobile-link mt-2 text-center py-3 bg-rosewood text-white rounded-full font-medium">
+                    見学・体験レッスンのお申し込み
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section id="top" class="relative pt-20 min-h-[90vh] flex items-center bg-sand overflow-hidden">
+        <!-- 背景装飾（柔らかいボタニカル＆ステッチ風SVG） -->
+        <div class="absolute inset-0 pointer-events-none opacity-40">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="subtle-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                        <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#D8D1C5" stroke-width="0.6"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#subtle-grid)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- 左カラム：キャッチコピー -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-taupe text-xs text-rosewood tracking-widest font-medium">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span>千葉県柏市・柏駅西口 徒歩7分</span>
+                    </div>
+
+                    <h1 class="font-serif-title text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.35] text-charcoal tracking-wide">
+                        「私にぴったり」の一着を、<br>
+                        自分の手で美しく仕立てる。
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        自由予約制・自由課題・少人数制の洋裁教室。<br class="hidden sm:inline">
+                        CAD製図や工業用ミシンを使い、ハイグレードな既製服縫製技術を<br class="hidden sm:inline">
+                        あなたのペースで楽しく学んでいただけます。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="#contact" class="px-8 py-4 bg-rosewood text-white rounded-full text-sm font-medium tracking-wider hover:bg-rosewoodDark transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                            <span>無料見学・体験を申し込む</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#features" class="px-8 py-4 bg-white text-charcoal border border-taupe rounded-full text-sm font-medium tracking-wider hover:bg-linen transition-all flex items-center justify-center">
+                            教室の特徴を見る
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右カラム：メインビジュアル（画像＋フォールバックSVG） -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-8 border-white bg-linen aspect-[4/3]">
+                        <!-- 上品な洋裁・ミシンのイメージ写真 -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=80" 
+                            alt="上質な布と洋裁のアトリエ"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <!-- オフライン時・読み込み失敗時のフォールバックSVGアート -->
+                        <div class="hidden w-full h-full bg-sand flex-col items-center justify-center p-8 text-center">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="54" stroke="#8C5E58" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <path d="M40 85L80 35" stroke="#8C5E58" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="38" cy="38" r="10" stroke="#8C5E58" stroke-width="2"/>
+                                <circle cx="82" cy="82" r="10" stroke="#8C5E58" stroke-width="2"/>
+                            </svg>
+                            <p class="font-serif-title text-rosewood mt-4 text-lg">Gloudent Louis Atelier</p>
+                        </div>
+                    </div>
+                    <!-- 浮かぶバッジ -->
+                    <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 bg-white px-5 py-3.5 rounded-xl shadow-lg border border-taupe/60">
+                        <div class="w-10 h-10 rounded-full bg-sage/15 flex items-center justify-center text-sage">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-muted">初めての方も安心</p>
+                            <p class="font-serif-title text-sm font-semibold text-charcoal">自由予約制・少人数指導</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お悩み共感セクション -->
+    <section id="concept" class="py-20 sm:py-28 bg-linen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center fade-in-up">
+            <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Concept</span>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-charcoal mt-3 mb-8 leading-relaxed">
+                こんなお悩みはありませんか？
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-left">
+                <div class="bg-white p-6 rounded-2xl border border-taupe/60 shadow-sm">
+                    <div class="w-9 h-9 rounded-full bg-rosewood/10 text-rosewood flex items-center justify-center mb-4">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">既製服のサイズが合わない</h3>
+                    <p class="text-sm text-muted leading-relaxed">「肩幅に合わせると丈が長すぎる」「ウエストが合わない」など、体型にぴったり合うお洋服を探している。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-taupe/60 shadow-sm">
+                    <div class="w-9 h-9 rounded-full bg-rosewood/10 text-rosewood flex items-center justify-center mb-4">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">ワンランク上の仕上がりへ</h3>
+                    <p class="text-sm text-muted leading-relaxed">自己流の洋裁や市販の型紙から卒業し、プロのような美しく効率の良い縫製・製図技術を身につけたい。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-taupe/60 shadow-sm">
+                    <div class="w-9 h-9 rounded-full bg-rosewood/10 text-rosewood flex items-center justify-center mb-4">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">自分のペースで通いたい</h3>
+                    <p class="text-sm text-muted leading-relaxed">仕事や家事・育児と両立しながら、決まったカリキュラムに縛られず「自分が作りたい服」を楽しく作りたい。</p>
+                </div>
+            </div>
+
+            <div class="p-8 sm:p-10 rounded-2xl bg-sand/70 stitch-border max-w-3xl mx-auto">
+                <p class="font-serif-title text-base sm:text-lg text-charcoal leading-loose">
+                    グローデントルイス洋裁教室は、<br class="hidden sm:inline">
+                    <strong class="text-rosewood font-semibold">「美しく、効率良く洋服を作る方法」</strong>を追及する、<br class="hidden sm:inline">
+                    新しい時代の洋裁教室です。<br>
+                    お好きな生地で、お好きなデザインのお洋服を一緒に仕立ててみませんか？
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教室の3つの特徴 -->
+    <section id="features" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Features</span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-charcoal mt-3">
+                    グローデントルイスが選ばれる3つの理由
+                </h2>
+            </div>
+
+            <div class="space-y-16">
+                <!-- 特徴 1 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center fade-in-up">
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden shadow-md aspect-[16/10] bg-sand">
+                            <img 
+                                src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=900&q=80" 
+                                alt="バストラインを基準にした製図"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none';"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="font-serif-title text-4xl text-taupe font-light">01</span>
+                        <h3 class="font-serif-title text-xl sm:text-2xl font-semibold text-charcoal">
+                            角度と割合で描く「独自の製図法」
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            バストラインを基準に角度と割合で製図するメソッドを取り入れています。市販の型紙では解決できない細かな体型補正も、ご自身のサイズに合わせて理論的かつ美しくパターン（型紙）を起こすことができます。
+                        </p>
+                        <ul class="space-y-2 text-sm text-charcoal/80 pt-2">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>婦人服・ベビー服・子供服からダンス衣装まで対応</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>CAD（3台設置）を使った効率的なパターン作成も学べます</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 特徴 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center fade-in-up">
+                    <div class="lg:col-span-6 lg:order-2">
+                        <div class="rounded-2xl overflow-hidden shadow-md aspect-[16/10] bg-sand">
+                            <img 
+                                src="https://images.unsplash.com/photo-1605289982774-9a6fef564df8?auto=format&fit=crop&w=900&q=80" 
+                                alt="工業用ミシンでの美しい縫製"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none';"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 lg:order-1 space-y-4">
+                        <span class="font-serif-title text-4xl text-taupe font-light">02</span>
+                        <h3 class="font-serif-title text-xl sm:text-2xl font-semibold text-charcoal">
+                            ハイグレードな「既製服縫製技術」
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            家庭での洋裁でも、ちょっとしたコツと手順を知るだけで仕上がりは劇的に変わります。プロが現場で使う工業用ミシンや工業用ロックミシンを使い、早く・きれいに仕上げる既製服縫製の技術を丁寧にお伝えします。
+                        </p>
+                        <ul class="space-y-2 text-sm text-charcoal/80 pt-2">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>しつけを極力減らし、効率よく美しく縫うコツを習得</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>アイロンワークや芯地の選び方まで実践的にアドバイス</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 特徴 3 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center fade-in-up">
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden shadow-md aspect-[16/10] bg-sand">
+                            <img 
+                                src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=80" 
+                                alt="自由予約制・少人数制のアットホームな教室"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none';"
+                            >
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="font-serif-title text-4xl text-taupe font-light">03</span>
+                        <h3 class="font-serif-title text-xl sm:text-2xl font-semibold text-charcoal">
+                            通いやすい「自由予約制・自由課題」
+                        </h3>
+                        <p class="text-sm sm:text-base text-muted leading-relaxed">
+                            デザイン・パターン・裁断・縫製と、洋裁の技術習得には多くの時間が必要です。忙しい30〜50代の女性にもご自身のペースで無理なく続けていただけるよう、自由予約制・自由課題の少人数制レッスンを採用しています。
+                        </p>
+                        <ul class="space-y-2 text-sm text-charcoal/80 pt-2">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>ご都合の良い日時を選んで予約できます</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-rosewood flex-shrink-0"></i>
+                                <span>作りたいアイテムを自由に持ち込めます</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 設備セクション -->
+    <section id="equipment" class="py-20 sm:py-28 bg-sand/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 fade-in-up">
+                <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Equipment</span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-charcoal mt-3">
+                    プロ仕様の充実した設備
+                </h2>
+                <p class="text-sm text-muted mt-3 max-w-2xl mx-auto">
+                    教室にある専門機器はご自由にお使いいただけます。自宅では難しい大物の裁断や特殊な縫製も快適に行えます。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in-up">
+                <div class="bg-white p-6 rounded-2xl border border-taupe/50 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-linen mx-auto flex items-center justify-center text-rosewood mb-4">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">大型裁断台</h3>
+                    <p class="text-xs text-muted leading-relaxed">120×450cmの広々とした裁断台を完備。コートやドレスの裁断もストレスなく行えます。</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-taupe/50 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-linen mx-auto flex items-center justify-center text-rosewood mb-4">
+                        <i data-lucide="monitor" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">アパレルCAD（3台）</h3>
+                    <p class="text-xs text-muted leading-relaxed">デジタルでのパターン作成・修正・グレーディングを体験できるCADを3台設置しています。</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-taupe/50 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-linen mx-auto flex items-center justify-center text-rosewood mb-4">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">工業用ミシン各種</h3>
+                    <p class="text-xs text-muted leading-relaxed">工業用本縫いミシン・工業用ロックミシンを完備。薄手から厚手生地まで美しく縫い上げます。</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-taupe/50 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-linen mx-auto flex items-center justify-center text-rosewood mb-4">
+                        <i data-lucide="flower-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif-title font-semibold text-charcoal mb-2">刺繍・カバーステッチ</h3>
+                    <p class="text-xs text-muted leading-relaxed">ニットソーイングに欠かせないカバーステッチミシンや、ワンポイントに使える刺繍ミシンも完備。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 講師紹介・教室からのメッセージ -->
+    <section id="profile" class="py-20 sm:py-28 bg-linen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-taupe/60">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 text-center">
+                        <div class="w-40 h-40 mx-auto rounded-full bg-sand border-4 border-linen shadow-inner overflow-hidden flex items-center justify-center">
+                            <!-- プレースホルダー（実際の講師写真に差し替え可能） -->
+                            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8C5E58" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <p class="text-xs text-rosewood tracking-widest mt-4 font-medium">代表・講師</p>
+                        <h3 class="font-serif-title text-lg font-semibold text-charcoal mt-1">グローデントルイス<br>洋裁教室 主宰</h3>
+                    </div>
+
+                    <div class="md:col-span-8 space-y-4">
+                        <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Message</span>
+                        <h2 class="font-serif-title text-xl sm:text-2xl font-semibold text-charcoal leading-relaxed">
+                            「できた！」の喜びと、<br>生涯楽しめる一生モノの技術を。
+                        </h2>
+                        <p class="text-sm text-muted leading-relaxed">
+                            千葉県柏市で洋裁を指導しており、ベビー服・子供服・婦人服からダンス衣装まで、幅広いジャンルの制作をお手伝いしています。
+                        </p>
+                        <p class="text-sm text-muted leading-relaxed">
+                            少人数制で一人ひとりのレベルや目標に寄り添い、丁寧に指導することを心がけています。「ミシンに触るのは学生時代以来」という初心者の方も、「さらに技術を磨きたい」という経験者の方も、どうぞお気軽にお越しください。
+                        </p>
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <a href="https://ameblo.jp/gloudentlouis/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-rosewood hover:text-rosewoodDark border-b border-rosewood/40 pb-0.5 transition-colors">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>教室のブログを見る（Amebaブログ）</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 受講・アクセス情報 -->
+    <section id="access" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="text-center mb-14">
+                <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Information & Access</span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-charcoal mt-3">
+                    教室のご案内・アクセス
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="bg-linen rounded-2xl p-6 sm:p-8 border border-taupe/60 space-y-5">
+                    <div>
+                        <h3 class="text-xs text-rosewood tracking-widest font-medium mb-1">教室名</h3>
+                        <p class="font-serif-title font-semibold text-charcoal">グローデントルイス 洋裁教室</p>
+                    </div>
+                    <div class="border-t border-taupe/50 pt-4">
+                        <h3 class="text-xs text-rosewood tracking-widest font-medium mb-1">所在地</h3>
+                        <p class="text-sm text-charcoal">千葉県柏市旭町</p>
+                        <p class="text-xs text-muted mt-1">※詳しい番地・道順は、ご予約確定後に個別にご案内いたします。</p>
+                    </div>
+                    <div class="border-t border-taupe/50 pt-4">
+                        <h3 class="text-xs text-rosewood tracking-widest font-medium mb-1">アクセス</h3>
+                        <p class="text-sm text-charcoal">JR常磐線・東武アーバンパークライン<br><strong>「柏駅」西口より徒歩7分</strong></p>
+                    </div>
+                    <div class="border-t border-taupe/50 pt-4">
+                        <h3 class="text-xs text-rosewood tracking-widest font-medium mb-1">レッスン形式</h3>
+                        <p class="text-sm text-charcoal">自由予約制 ／ 自由課題 ／ 少人数制</p>
+                    </div>
+                </div>
+
+                <!-- 簡易マップエリア（Googleマップ埋め込み・柏駅周辺） -->
+                <div class="rounded-2xl overflow-hidden border border-taupe/60 shadow-sm h-72 md:h-full min-h-[280px] bg-sand">
+                    <iframe 
+                        title="柏駅周辺の地図"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3233.1753415730286!2d139.9690927762776!3d35.8692149196215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60189ce2b6a468c3%3A0x8f8a4b0b0b0b0b0b!2z5p-P5biC5pet55S6!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" 
+                        class="w-full h-full border-0 grayscale-[20%] contrast-[95%]" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせ・体験申込フォーム -->
+    <section id="contact" class="py-20 sm:py-28 bg-sand">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 fade-in-up">
+            <div class="text-center mb-10">
+                <span class="text-xs tracking-[0.25em] text-rosewood uppercase font-medium">Contact & Trial</span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-charcoal mt-3">
+                    見学・体験レッスンのお申し込み
+                </h2>
+                <p class="text-sm text-muted mt-3 leading-relaxed">
+                    教室の雰囲気を見てみたい方、まずは相談してみたい方もお気軽にお問い合わせください。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-taupe/60">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-charcoal mb-2">
+                            お名前 <span class="text-rosewood text-xs ml-1">必須</span>
+                        </label>
+                        <input type="text" id="name" required placeholder="例：山田 花子"
+                            class="w-full px-4 py-3 rounded-xl border border-taupe bg-linen/50 text-charcoal focus:outline-none focus:ring-2 focus:ring-rosewood/40 focus:border-rosewood transition-all">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-charcoal mb-2">
+                            メールアドレス <span class="text-rosewood text-xs ml-1">必須</span>
+                        </label>
+                        <input type="email" id="email" required placeholder="例：hanako@example.com"
+                            class="w-full px-4 py-3 rounded-xl border border-taupe bg-linen/50 text-charcoal focus:outline-none focus:ring-2 focus:ring-rosewood/40 focus:border-rosewood transition-all">
+                    </div>
+
+                    <div>
+                        <label for="type" class="block text-sm font-medium text-charcoal mb-2">
+                            お問い合わせ内容
+                        </label>
+                        <select id="type" class="w-full px-4 py-3 rounded-xl border border-taupe bg-linen/50 text-charcoal focus:outline-none focus:ring-2 focus:ring-rosewood/40 focus:border-rosewood transition-all">
+                            <option value="体験レッスン・見学の希望">体験レッスン・見学の希望</option>
+                            <option value="レッスン料金・空き状況について">レッスン料金・空き状況について</option>
+                            <option value="作りたいアイテムの相談">作りたいアイテムの相談</option>
+                            <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-charcoal mb-2">
+                            メッセージ（ご希望の日時や洋裁のご経験など）
+                        </label>
+                        <textarea id="message" rows="4" placeholder="ご自由にご記入ください。"
+                            class="w-full px-4 py-3 rounded-xl border border-taupe bg-linen/50 text-charcoal focus:outline-none focus:ring-2 focus:ring-rosewood/40 focus:border-rosewood transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-rosewood text-white rounded-full font-medium tracking-wider hover:bg-rosewoodDark transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>送信内容を確認する</span>
+                    </button>
+                </form>
+
+                <!-- 送信完了メッセージ（alertの代わり） -->
+                <div id="form-success" class="hidden text-center py-8 space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-sage/15 text-sage mx-auto flex items-center justify-center">
+                        <i data-lucide="check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif-title text-xl font-semibold text-charcoal">お問い合わせを受け付けました</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        （※こちらはデモ画面です。実際に運用される際は、メールフォームサービス等へ送信先を設定してください。）
+                    </p>
+                    <button id="reset-form-btn" class="mt-2 px-6 py-2.5 text-sm border border-taupe rounded-full hover:bg-linen transition-colors">
+                        フォームに戻る
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター（Wix関連の表記は一切なし） -->
+    <footer class="bg-charcoal text-linen/80 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif-title text-lg text-white tracking-wider">Gloudent Louis</p>
+                <p class="text-xs text-linen/60 mt-1">グローデントルイス 洋裁教室 ｜ 千葉県柏市旭町（柏駅西口 徒歩7分）</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-linen/70">
+                <a href="#concept" class="hover:text-white transition-colors">コンセプト</a>
+                <a href="#features" class="hover:text-white transition-colors">特徴</a>
+                <a href="#equipment" class="hover:text-white transition-colors">設備</a>
+                <a href="#access" class="hover:text-white transition-colors">アクセス</a>
+                <a href="#contact" class="hover:text-white transition-colors">お問い合わせ</a>
+            </div>
+            <p class="text-[11px] text-linen/50">&copy; 2026 Gloudent Louis 洋裁教室</p>
+        </div>
+    </footer>
+
+    <script>
+        // アイコン初期化
+        lucide.createIcons();
+
+        // モバイルメニューの開閉
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // スクロール時のフェードインアニメーション
+        const observerOptions = {
+            threshold: 0.12
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // お問い合わせフォームの送信処理（デモ表示）
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+            contactForm.reset();
+            formSuccess.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
